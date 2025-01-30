@@ -8,8 +8,28 @@
     k8s_repository: "https://pkgs.k8s.io/core:/stable:/v1.31/deb/"
     docker_url_apt_key: "https://download.docker.com/linux/ubuntu/gpg"
     docker_gpgpath: "/etc/apt/trusted.gpg.d/docker.gpg"
-    k8s_network: "calico"
+    k8s_network: "cilium"
     k8s_network_fw:
+      cilium:
+        tcp:
+          - 4240
+          - 4244
+          - 4245
+          - 6060
+          - 6061
+          - 6062
+          - 9878
+          - 9879
+          - 9890
+          - 9891
+          - 9893
+          - 9901
+          - 9962
+          - 9963
+          - 9964
+        udp:
+          - 8472
+          - 5178
       calico:
         tcp:
           - "179"

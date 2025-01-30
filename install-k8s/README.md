@@ -7,7 +7,8 @@ See k8s [documentation](https://kubernetes.io/docs/setup/production-environment/
 
 ## Determine the overlay network requirements
 Weave requires pod network cidr ```10.32.0.0/12```
-Calico requires pod network cird ```192.168.0.0/16```
+Calico requires pod network cidr ```192.168.0.0/16```
+Cilium default pod network cidr ```10.0.0.0/8```
 
 
 Run the installation with one of the following methods
