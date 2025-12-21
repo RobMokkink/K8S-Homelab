@@ -1,4 +1,10 @@
-# ingress-nginx
+# ingress-haproxy
+
+## Installation
+See https://www.haproxy.com/documentation/kubernetes-ingress/community/installation/on-prem/
+
+
+# ingress-nginx (deprecated)
 
 ## Installation
 Make sure that the wildcard dns record exists
