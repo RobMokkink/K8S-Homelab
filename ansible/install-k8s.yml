@@ -1,0 +1,53 @@
+---
+- name: Install the first master
+  hosts: masters[0]
+
+  tasks:
+
+    - name: Output the name of the master we are installing on
+      ansible.builtin.debug:
+        msg: "Running kubeadm init on node: {{ inventory_hostname }}"
+
+    - name: Check if kubernetes is installed
+      ansible.builtin.stat:
+        path: /etc/kubernetes/admin.conf
+      register: k8s_installed
+
+    - name: Block to install k8s
+      block:
+
+        - name: Create cluster.yaml
+          ansible.builtin.template:
+            src: cluster.yml.j2
+            dest: cluster.yml
+
+        - name: Run kubeadm init with the template
+          ansible.builtin.command: kubeadm init --config cluster.yml --upload-certs
+          become: true
+          register: kubeadm_init
+
+        - name: Fail when wrong
+          ansible.builtin.fail:
+            msg: "Kubeadm init failed"
+          when: kubeadm_init.rc != 0
+
+        - name: Create directory ~/.kube/config
+          ansible.builtin.file:
+            path: ~/.kube
+            state: directory
+          become: false
+
+        - name: Copy /etc/kubernetes/admin.conf ~/.kube/config
+          ansible.builtin.copy:
+            remote_src: true
+            src: /etc/kubernetes/admin.conf
+            dest: /home/devops/.kube/config
+            owner: devops
+            group: devops
+
+      when: not k8s_installed.stat.exists
+
+
+#    - name: Output kubeadm init command
+#      ansible.builtin.debug:
+#        msg: "{{ kubeadm_init }}"
