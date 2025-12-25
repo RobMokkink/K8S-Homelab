@@ -10,7 +10,7 @@
 
     - name: Check if kubernetes is installed
       ansible.builtin.stat:
-        path: /etc/kubernetes/admin.conf
+        path: /etc/kubernetes/manifests/kube-apiserver.yaml
       register: k8s_installed
 
     - name: Block to install k8s
@@ -31,22 +31,22 @@
             msg: "Kubeadm init failed"
           when: kubeadm_init.rc != 0
 
-        - name: Create directory ~/.kube/config
-          ansible.builtin.file:
-            path: ~/.kube
-            state: directory
-          become: false
-
-        - name: Copy /etc/kubernetes/admin.conf ~/.kube/config
-          ansible.builtin.copy:
-            remote_src: true
-            src: /etc/kubernetes/admin.conf
-            dest: /home/devops/.kube/config
-            owner: devops
-            group: devops
 
       when: not k8s_installed.stat.exists
 
+    - name: Create directory ~/.kube/config
+      ansible.builtin.file:
+        path: ~/.kube
+        state: directory
+      become: false
+
+    - name: Copy /etc/kubernetes/admin.conf ~/.kube/config
+      ansible.builtin.copy:
+        remote_src: true
+        src: /etc/kubernetes/admin.conf
+        dest: /home/devops/.kube/config
+        owner: devops
+        group: devops
 
 - name: Join other master nodes
   hosts: masters[1:2]
@@ -54,11 +54,27 @@
 
     - name: Check if kubernetes is installed
       ansible.builtin.stat:
-        path: /etc/kubernetes/admin.conf
+        path: /etc/kubernetes/manifests/kube-apiserver.yaml
       register: k8s_installed
 
     - name: Join master node
       block:
+
+        - name: Output the master node we are joining to the cluster
+          ansible.builtin.debug:
+            msg: "Adding master node: {{ inventory_hostname }}"
+
+        - name: Run upload certificates
+          ansible.builtin.command: "kubeadm init phase upload-certs --upload-certs"
+          delegate_to: "{{ master1_fqdn }}"
+          register: k8s_upload_certs
+          run_once: true
+          changed_when: false
+
+
+        - name: Set certificate-key variable
+          ansible.builtin.set_fact:
+            k8s_cert_key: "{{ k8s_upload_certs.stdout_lines[-1] }}"
 
         - name: Create join command
           ansible.builtin.command: "kubeadm token create --print-join-command"
@@ -71,11 +87,8 @@
           ansible.builtin.set_fact:
             k8s_join_command: "{{ k8s_join_command_raw.stdout_lines[0] }}"
 
-        - debug:
-            msg: "{{ k8s_join_command }} --control-plane"
-
         - name: Join the cluster
-          ansible.builtin.command: "{{ k8s_join_command }} --control-plane"
+          ansible.builtin.command: "{{ k8s_join_command }} --control-plane --certificate-key {{ k8s_cert_key }}"
           become: true
           register: kubeadm_join
 
@@ -86,3 +99,55 @@
 
       when: not k8s_installed.stat.exists
 
+    - name: Create directory ~/.kube/config
+      ansible.builtin.file:
+        path: ~/.kube
+        state: directory
+      become: false
+
+    - name: Copy /etc/kubernetes/admin.conf ~/.kube/config
+      ansible.builtin.copy:
+        remote_src: true
+        src: /etc/kubernetes/admin.conf
+        dest: /home/devops/.kube/config
+        owner: devops
+        group: devops
+
+- name: Join the worker nodes
+  hosts: workers
+  tasks:
+
+    - name: Check if kubernetes is installed
+      ansible.builtin.stat:
+        path: /etc/kubernetes/pki/ca.crt
+      register: k8s_installed
+
+    - name: Join worker node
+      block:
+
+        - name: Output the worker node we are joining to the cluster
+          ansible.builtin.debug:
+            msg: "Adding worker node: {{ inventory_hostname }}"
+
+        - name: Create join command
+          ansible.builtin.command: "kubeadm token create --print-join-command"
+          delegate_to: "{{ master1_fqdn }}"
+          register: k8s_join_command_raw
+          run_once: true
+          changed_when: false
+
+        - name: Create proper join variable
+          ansible.builtin.set_fact:
+            k8s_join_command: "{{ k8s_join_command_raw.stdout_lines[0] }}"
+
+        - name: Join the cluster
+          ansible.builtin.command: "{{ k8s_join_command }}"
+          become: true
+          register: kubeadm_join
+
+        - name: Fail when wrong
+          ansible.builtin.fail:
+            msg: "Kubeadm join  failed for {{ inventory_hostname }}"
+          when: kubeadm_join.rc != 0
+
+      when: not k8s_installed.stat.exists
