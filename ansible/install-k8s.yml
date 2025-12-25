@@ -151,3 +151,10 @@
           when: kubeadm_join.rc != 0
 
       when: not k8s_installed.stat.exists
+
+- name: Cleanup all the kubedm tokens
+  hosts: masters[0]
+  tasks:
+
+    - name: Delete all kubeadm tokens
+      ansible.builtin.shell: 'for T in $(kubeadm token list -o jsonpath="{.token} "); do kubeadm token delete $T; done'
