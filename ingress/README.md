@@ -4,6 +4,12 @@
 See https://www.haproxy.com/documentation/kubernetes-ingress/community/installation/on-prem/
 
 
+# ingress traefik
+
+## Installation
+See https://doc.traefik.io/traefik/getting-started/quick-start-with-kubernetes/
+
+
 # ingress-nginx (deprecated)
 
 ## Installation
