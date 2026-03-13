@@ -12,6 +12,9 @@ See https://www.haproxy.com/documentation/kubernetes-ingress/gateway-api/enable-
 ## Installation
 See https://doc.traefik.io/traefik/getting-started/quick-start-with-kubernetes/
 
+# NGINX Gateway Fabric
+See https://docs.nginx.com/nginx-gateway-fabric/install/manifests/open-source/#install-the-gateway-api-resources
+
 
 # ingress-nginx (deprecated)
 
