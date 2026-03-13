@@ -3,6 +3,9 @@
 ## Installation
 See https://www.haproxy.com/documentation/kubernetes-ingress/community/installation/on-prem/
 
+## Gateway API
+See https://www.haproxy.com/documentation/kubernetes-ingress/gateway-api/enable-gateway-api/
+
 
 # ingress traefik
 

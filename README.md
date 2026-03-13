@@ -102,7 +102,7 @@ See folder [overlay-network](overlay-network) for instructions
 ## 8 Check cluster and label nodes
 See folder [check-cluster-label-nodes](check-cluster-label-nodes) for instructions
 
-## 9 Ingress
+## 9 Apigateway and Ingress
 See folder [ingress](ingress) for instructions
 
 ## 10 Create harbor instance
