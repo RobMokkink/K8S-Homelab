@@ -102,14 +102,17 @@ See folder [overlay-network](overlay-network) for instructions
 ## 8 Check cluster and label nodes
 See folder [check-cluster-label-nodes](check-cluster-label-nodes) for instructions
 
-## 9 Apigateway and Ingress
+## 9 Ingress (Deprecated)
 See folder [ingress](ingress) for instructions
 
-## 10 Create harbor instance
+## 10 Gateway API
+See folder [gateway-api](gateway-api) for instructions
+
+## 11 Create harbor instance
 See folder [harbor](harbor) for instructions
 
-## 11 Deploy Rook Ceph
+## 12 Deploy Rook Ceph
 See folder [rook-ceph](rook-ceph) for instructions
 
-## 12 Deploy Tekton
+## 13 Deploy Tekton
 See folder [tekton](tekton) for instructions
