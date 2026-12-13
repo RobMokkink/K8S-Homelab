@@ -1,13 +1,9 @@
-# Ansible prep playbook
-The ansible playbook pre-install.yml is a quick and dirty playbook to prep the k8s nodes. It is for learning purposes only!
-It will open the right ports for k8s for the overlay network and install the containerd runtime.
-
 # Collections
 
 Install the following collections:
     - community.general
 
-## Variables
+# Variables
 Adjust the variables inside the inventory or specify them on the commandline
 
 To get the correct version of k8s, do the following:
@@ -25,4 +21,21 @@ curl -L https://dl.k8s.io/release/stable.txt
 k8s_version_package: "1.37.4-1.1"
 k8s_version_install: "v1.37.4
 k8s_network: "cilium"
+```
+
+# Run the ansible playbooks
+
+## prep the nodes
+Run the preparion ansible playbook to prepare the nodes.
+It will install the required packages, opens up the required networkports for k8s and the overlay network.
+
+```
+ansible-playbook prep-nodes.yml
+```
+
+## Install k8s
+Run the ansible playbook to install and configure k8s
+
+```
+ansible-playbook install-k8s.yml
 ```
