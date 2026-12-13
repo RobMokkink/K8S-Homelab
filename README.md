@@ -89,30 +89,26 @@ See the folder [haproxy](haproxy) with the config for haproxy
 ## 4 Deploy nodes
 See the following [repo](https://github.com/RobMokkink/opentofu-examples/tree/main/libvirt-k8s-ubuntu) on how-to deploy ubuntu nodes with opentofu
 
-## 5 Prep the nodes Ansible
+## 5 Prep the nodes and install k8s
 See the folder [ansible](ansible) contains a prep playbook to setup ubuntu nodes with containerd
 
-## 6 Installation
-There is an example configuration file in [install-k8s](install-k8s) directory which is needed for kubeadm
-in combination with containerd
-
-## 7 Overlay Network
+## 6 Overlay Network
 See folder [overlay-network](overlay-network) for instructions
 
-## 8 Check cluster and label nodes
+## 7 Check cluster and label nodes
 See folder [check-cluster-label-nodes](check-cluster-label-nodes) for instructions
 
-## 9 Ingress (Deprecated)
+## 8 Ingress (Deprecated)
 See folder [ingress](ingress) for instructions
 
-## 10 Gateway API
+## 9 Gateway API
 See folder [gateway-api](gateway-api) for instructions
 
-## 11 Create harbor instance
+## 10 Create harbor instance
 See folder [harbor](harbor) for instructions
 
-## 12 Deploy Rook Ceph
+## 11 Deploy Rook Ceph
 See folder [rook-ceph](rook-ceph) for instructions
 
-## 13 Deploy Tekton
+## 12 Deploy Tekton
 See folder [tekton](tekton) for instructions
