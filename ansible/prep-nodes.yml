@@ -213,7 +213,7 @@
 
     - name: Install the k8s packages
       apt:
-        name: "{{ item }}={{ k8s_version }}"
+        name: "{{ item }}={{ k8s_version_package }}"
         state: present
         force: true
       loop: "{{ k8s_packages }}"

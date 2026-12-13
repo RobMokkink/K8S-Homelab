@@ -8,11 +8,23 @@ Install the following collections:
     - community.general
 
 ## Variables
-Adjust the variables inside the playbook or specify them on the commandline
+Adjust the variables inside the inventory or specify them on the commandline
+
+To get the correct version of k8s, do the following:
 
 ```
-k8s_version: "1.26.0-00"
-k8s_network: "weave"
+# the specific package for ubuntu/debian for variable k8s_version
+curl -sL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Packages | grep -A1 '^Package: kubeadm' | grep Version | sort -V | tail -1
+
+
+# the version we are going to install for variable k8s_version_install
+curl -L https://dl.k8s.io/release/stable.txt
+```
+
+```
+k8s_version_package: "1.37.4-1.1"
+k8s_version_install: "v1.37.4
+k8s_network: "cilium"
 ```
 
 ## Containerd config file
