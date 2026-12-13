@@ -26,24 +26,3 @@ k8s_version_package: "1.37.4-1.1"
 k8s_version_install: "v1.37.4
 k8s_network: "cilium"
 ```
-
-## Containerd config file
-The containerd config file, see [config.toml](files/config.toml), is generated using the following commando:
-
-```
-sudo containerd config dump | tee -a ~/config.toml
-```
-
-After that it is adjusted to use systemd cgroup driver by adjust line:
-
-```
-SystemdCgroup = false
-```
-
-To:
-
-```
-SystemdCgroup = true
-```
-
-For more information see the [k8s docs for the cgroup driver](systemd_cgroup = true)
