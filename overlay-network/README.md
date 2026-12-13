@@ -5,7 +5,7 @@ In this lab it can be:
 - calico, see installation guide https://projectcalico.docs.tigera.io/getting-started/kubernetes/self-managed-onprem/onpremises
 
 ## Cilium
-It uses IPAM ```10.0.0.8``` by default, os override it with another non-overlapping cidr
+It uses IPAM ```10.0.0.8``` by default, so override it with another non-overlapping cidr, because our nodes are using that ip range
 
 ### Command line install
 ```
@@ -17,13 +17,11 @@ See [helm install documentation](https://docs.cilium.io/en/stable/installation/k
 Get the values, example
 
 ```
-$ helm show values cilium/cilium --version 1.16.6 > cilium-values.1.16.6
+$ helm show values cilium/cilium --version 1.20.5 
 ```
 
-See folder [cilium](cilium), for example adjusted values.
-
-Installation:
+Install the helm chart
 
 ```
-$ helm install cilium cilium/cilium --version 1.16.6 -f cilium-values.1.16.6 --namespace kube-system
+helm install cilium cilium/cilium --version 1.20.5 --namespace kube-system --set ipam.operator.clusterPoolIPv4PodCIDRList="192.168.0.0/16"
 ```
